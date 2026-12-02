@@ -60,3 +60,12 @@ def test_shaping_on_hit_pays_nothing_until_the_shot_lands():
 def test_shaping_on_hit_pays_nothing_for_a_miss():
     engine = _engine(shaping_on_hit=True)  # no enemy at all
     assert _shaping(engine, 150) == {"aim_shaping": 0.0, "fire_element_credit": 0.0}
+
+
+def test_shot_cost_is_charged_per_bullet_fired():
+    for cost in (0.0, 1.0):
+        engine = _engine(shot_cost=cost)
+        for _ in range(30):  # cooldown 12: bullets leave on ticks 1, 13 and 25
+            _, _, _, info = engine.step(FIRE_EAST)
+        assert engine.telemetry["shots_fired"] == 3
+        np.testing.assert_allclose(info["reward_components"]["shot_cost"], -cost * 3 / 10.0)

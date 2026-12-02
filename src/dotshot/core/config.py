@@ -138,6 +138,7 @@ class StageConfig:
     # v2.3 experiments (off = v2.2 behaviour)
     ally_projectile_obs: bool = False  # append the nearest friendly bullets in flight to the local observation
     shaping_on_hit: bool = False  # pay aim shaping and element credit when a shot hits, not when it is fired
+    shot_cost: float = 0.0  # raw reward charged to the shooter for every bullet fired (v2.3 experiment)
     fire_element_credit: float = 1.5  # raw reward at fire time: +c for the counter element, -c/2 for a wrong one
     action_repeat: int = 8  # ticks per decision; the action is held and rewards summed (ADR-007)
     guard_potential_coef: float = 0.0  # raw; >0 adds potential-based shaping toward the Core (team mode)

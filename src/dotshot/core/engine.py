@@ -439,6 +439,7 @@ class DotShotEngine:
                         agent.fire_cooldown = agent.fire_cooldown_max
                         agent.last_weapon = weapon_type
                         self.telemetry["shots_fired"] += 1.0
+                        ev.shot_cost += self.cfg.shot_cost
 
         # 2. Update bullets & check obstacle / enemy / neutral ally collisions
         for b in self.bullets:

@@ -1,0 +1,28 @@
+# v2.3 shot-accuracy pilot, shot cost 2.0: the tuned v2.2 config s1_sb3_ppo_scratch.yaml plus the
+# environment option below. Scored on the val split; test seeds stay untouched.
+algo: ppo
+num_envs: 8
+vec_env: dummy
+cosine_lr: true
+vf_coef: 0.5
+max_grad_norm: 0.5
+stage: 1
+total_steps: 500000
+eval_freq: 25000
+n_eval_episodes: 16
+n_test_episodes: 32
+lr: 0.00022925414394528912
+n_steps: 256
+batch_size: 128
+n_epochs: 10
+ent_coef: 0.001491862946337426
+clip_range: 0.2
+gamma: 0.99
+gae_lambda: 0.9
+net_arch:
+- 128
+- 128
+exp_name: v23_cost20_s1
+env_overrides:
+  shot_cost: 2.0
+final_eval_split: val

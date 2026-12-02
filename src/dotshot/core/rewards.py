@@ -24,6 +24,7 @@ class AgentStepEvents:
     mark_utility: int = 0
     aim_alignment: float = 0.0
     fire_element_credit: float = 0.0  # raw, already scaled by StageConfig.fire_element_credit
+    shot_cost: float = 0.0  # raw, already scaled by StageConfig.shot_cost
     trigger_discipline: float = 0.0
     proximity_danger: float = 0.0
     wall_bump: float = 0.0
@@ -114,6 +115,7 @@ def compute_decomposed_rewards(
             "survival": 0.015 if ev.alive else 0.0,
             "hits_wrong": -0.20 * ev.hits_wrong,
             "missed_bullets": -0.04 * ev.missed_bullets,
+            "shot_cost": -ev.shot_cost,
             "ally_hits": -2.0 * ev.ally_hits,
             "ally_kills": -5.0 * ev.ally_kills,
             "damage_taken": -0.20 * ev.damage_taken,
