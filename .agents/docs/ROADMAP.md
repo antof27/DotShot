@@ -16,7 +16,7 @@ Released on `main` as v2.2. All experiments of the current round are finished an
 
 ## Possible next steps
 
-0. **v2.3, shot accuracy** (priority, branch `feat/v2.3-accuracy`): about half of the shots miss (log §4.6.5). Observing friendly bullets and paying shaping on hit gave no gain (log §4.6.6). A cost per shot raises the hit rate (Stage 1: clearly) but costs survival on Stage 2 (log §4.6.7); no option is adopted. No rules or action masks (ADR-010).
+0. **v2.3, shot accuracy** (closed 2026-12-02, branch `feat/v2.3-accuracy`): about half of the shots miss (log §4.6.5). Observing friendly bullets and paying shaping on hit gave no gain (log §4.6.6). A cost per shot raises the hit rate (Stage 1: clearly) but costs survival on Stage 2 (log §4.6.7). No option is adopted. If reopened, an untested idea is to add the cost to already trained policies. No rules or action masks (ADR-010).
 1. Longer scratch runs on Stages 3–4 (24M ticks and beyond); the curves are still rising at 16M.
 2. A curriculum that carries the Stage 2 policy into the cooperative stages.
 3. Cloning from weaker experts, to measure how much of the cloned-start result depends on the demonstrations.
