@@ -133,6 +133,7 @@ class Projectile:
         self.active = True
         self.target_uid = target_uid
         self.well_aimed = well_aimed
+        self.aim_bonus = 0.0  # aim shaping held until the hit (shaping_on_hit)
 
     def step(self) -> None:
         self.x += self.dx * self.speed

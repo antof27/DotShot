@@ -45,6 +45,8 @@ AGENT_STATE_FEATS = 16
 # 14 self + 5 core + 8 lidar + 5x15 hostiles + 3x9 teammates = 129 (v2.1)
 # + 4x7 projectiles + shield timer + time progress + 3 core-threat + 4 crosshair = 166 (v2.2)
 OBS_DIM = 129 + TOP_K_PROJECTILES * PROJ_FEATS + 5 + 4
+TOP_K_ALLY_PROJECTILES = 8  # v2.3 (ally_projectile_obs): nearest friendly bullets in flight
+ALLY_PROJ_FEATS = 9  # relative position, velocity, element one-hot, own flag, present
 CORE_THREAT_RADIUS = 300.0
 
 
@@ -72,7 +74,7 @@ class DotShotEngine:
             raise ValueError(f"reward_mode must be 'team' or 'mixed', got {self.cfg.reward_mode!r}")
 
         self.np_random: np.random.Generator = np.random.default_rng(0)
-        self.obs_dim = OBS_DIM
+        self.obs_dim = OBS_DIM + (TOP_K_ALLY_PROJECTILES * ALLY_PROJ_FEATS if self.cfg.ally_projectile_obs else 0)
         self.state_dim = (
             self.cfg.num_agents * AGENT_STATE_FEATS + 5 + self.cfg.max_enemies * 15 + MAX_STATE_PROJECTILES * 5 + 4
         )
@@ -398,6 +400,7 @@ class DotShotEngine:
                     if not in_flight_same_target:
                         # Aim shaping on firing ticks only, toward the lead point of the priority threat.
                         best_dot = -1.0
+                        aim_bonus = 0.0
                         threat = self._priority_threat(agent)
                         if threat is not None:
                             lx, ly = self._lead_point(agent, threat)
@@ -405,8 +408,10 @@ class DotShotEngine:
                             if td > 1e-6:
                                 best_dot = ((lx - agent.x) * aim_dx + (ly - agent.y) * aim_dy) / td
                             if best_dot > 0.0:
-                                ev.aim_alignment += best_dot * best_dot * self._aim_shaping_scale()
-                        if target_uid is not None and self.cfg.fire_element_credit:
+                                aim_bonus = best_dot * best_dot * self._aim_shaping_scale()
+                        if not self.cfg.shaping_on_hit:
+                            ev.aim_alignment += aim_bonus
+                        if target_uid is not None and self.cfg.fire_element_credit and not self.cfg.shaping_on_hit:
                             target = next(e for e in self.enemies if e.uid == target_uid)
                             right = ELEMENT_COUNTERS[weapon_type] == target.enemy_type
                             # +c / -c/2: a uniformly random weapon earns zero expected credit,
@@ -429,6 +434,8 @@ class DotShotEngine:
                                 well_aimed=well_aimed,
                             )
                         )
+                        if self.cfg.shaping_on_hit:
+                            self.bullets[-1].aim_bonus = aim_bonus
                         agent.fire_cooldown = agent.fire_cooldown_max
                         agent.last_weapon = weapon_type
                         self.telemetry["shots_fired"] += 1.0
@@ -483,6 +490,9 @@ class DotShotEngine:
                     ev = agent_events[b.owner_idx]
                     owner = self.agents[b.owner_idx]
                     is_effective = ELEMENT_COUNTERS[b.element_type] == enemy.enemy_type
+                    if self.cfg.shaping_on_hit:
+                        ev.aim_alignment += b.aim_bonus
+                        ev.fire_element_credit += self.cfg.fire_element_credit * (1.0 if is_effective else -0.5)
 
                     if is_effective:
                         ev.hits_correct += 1
@@ -809,11 +819,11 @@ class DotShotEngine:
         return self.cfg.width * 0.5, self.cfg.height * 0.5
 
     def get_local_obs(self, agent_idx: int) -> np.ndarray:
-        """Build the OBS_DIM-dim normalized observation vector in [-1.0, 1.0] for agent_idx."""
+        """Build the ``self.obs_dim`` normalized observation vector in [-1.0, 1.0] for agent_idx."""
         agent = self.agents[agent_idx]
         w, h = float(self.cfg.width), float(self.cfg.height)
         diag = float(np.hypot(w, h))
-        obs = np.zeros(OBS_DIM, dtype=np.float32)
+        obs = np.zeros(self.obs_dim, dtype=np.float32)
 
         if not agent.alive:
             return obs
@@ -952,6 +962,25 @@ class DotShotEngine:
             obs[ptr + target.enemy_type] = 1.0
             obs[ptr + 3] = 1.0
         ptr += 4
+
+        # 9. v2.3: friendly bullets in flight (own and teammates'), nearest first
+        if self.cfg.ally_projectile_obs:
+            flying = sorted(
+                (b for b in self.bullets
+                 if b.active and (b.x - agent.x) ** 2 + (b.y - agent.y) ** 2 <= self._vision_range_sq),
+                key=lambda b: (b.x - agent.x) ** 2 + (b.y - agent.y) ** 2,
+            )
+            for k in range(TOP_K_ALLY_PROJECTILES):
+                if k < len(flying):
+                    b = flying[k]
+                    obs[ptr] = (b.x - agent.x) / w
+                    obs[ptr + 1] = (b.y - agent.y) / h
+                    obs[ptr + 2] = b.dx * b.speed / 14.0
+                    obs[ptr + 3] = b.dy * b.speed / 14.0
+                    obs[ptr + 4 + b.element_type] = 1.0
+                    obs[ptr + 7] = 1.0 if b.owner_idx == agent_idx else -1.0
+                    obs[ptr + 8] = 1.0
+                ptr += ALLY_PROJ_FEATS
 
         return np.clip(obs, -1.0, 1.0)
 

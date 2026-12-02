@@ -6,7 +6,7 @@ from gymnasium import spaces
 import numpy as np
 from pettingzoo import ParallelEnv
 
-from dotshot.core.engine import DotShotEngine, OBS_DIM
+from dotshot.core.engine import DotShotEngine
 
 
 class DotShotParallelEnv(ParallelEnv):
@@ -43,7 +43,7 @@ class DotShotParallelEnv(ParallelEnv):
         self._agent_idx_map: Dict[str, int] = {name: i for i, name in enumerate(self.possible_agents)}
         self._np_random = np.random.default_rng(0)
 
-        self._obs_space = spaces.Box(low=-1.0, high=1.0, shape=(OBS_DIM,), dtype=np.float32)
+        self._obs_space = spaces.Box(low=-1.0, high=1.0, shape=(self.engine.obs_dim,), dtype=np.float32)
         self._act_space = spaces.MultiDiscrete([3, 3, self.engine.cfg.aim_bins, 4])
         self._state_space = spaces.Box(
             low=-1.0, high=1.0, shape=(self.engine.state_dim,), dtype=np.float32

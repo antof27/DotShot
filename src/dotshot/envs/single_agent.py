@@ -5,7 +5,7 @@ import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
 
-from dotshot.core.engine import DotShotEngine, OBS_DIM
+from dotshot.core.engine import DotShotEngine
 
 
 class DotShotSingleEnv(gym.Env):
@@ -29,7 +29,7 @@ class DotShotSingleEnv(gym.Env):
 
         self.action_space = spaces.MultiDiscrete([3, 3, self.engine.cfg.aim_bins, 4])
         self.observation_space = spaces.Box(
-            low=-1.0, high=1.0, shape=(OBS_DIM,), dtype=np.float32
+            low=-1.0, high=1.0, shape=(self.engine.obs_dim,), dtype=np.float32
         )
         self._renderer = None
         self.overlay_info: Optional[Dict[str, Any]] = None

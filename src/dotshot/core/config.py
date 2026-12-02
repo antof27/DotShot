@@ -135,6 +135,9 @@ class StageConfig:
     agent_contact_mult: float = 0.04  # contact damage per tick = enemy.contact_damage_rate * mult
     core_contact_mult: float = 0.045
     max_bullets_per_target: int = 2  # own bullets in flight toward one enemy
+    # v2.3 experiments (off = v2.2 behaviour)
+    ally_projectile_obs: bool = False  # append the nearest friendly bullets in flight to the local observation
+    shaping_on_hit: bool = False  # pay aim shaping and element credit when a shot hits, not when it is fired
     fire_element_credit: float = 1.5  # raw reward at fire time: +c for the counter element, -c/2 for a wrong one
     action_repeat: int = 8  # ticks per decision; the action is held and rewards summed (ADR-007)
     guard_potential_coef: float = 0.0  # raw; >0 adds potential-based shaping toward the Core (team mode)

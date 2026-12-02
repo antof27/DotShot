@@ -40,7 +40,7 @@ def is_complete(run_dir: pathlib.Path) -> bool:
     if not path.is_file():
         return False
     with open(path, "r", encoding="utf-8") as f:
-        return any("test/return_mean" in line for line in f)
+        return any("test/return_mean" in line or "final_val/return_mean" in line for line in f)
 
 
 def run_one(cfg: dict, seed: int, device: str, run_dir: str) -> dict:
