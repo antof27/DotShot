@@ -203,22 +203,22 @@ Scripted baselines on the same stages (one run each, 96 `test` episodes; `config
 - **Stage 1 is solved.** Every seed wins all 32 test episodes without dying, with 20 kills per episode. Since Stage 1 has only Fire enemies, 100% elemental accuracy is expected once the agent fires Water.
 - **Transfer doubles what the Stage 2 agent achieves**: twice the kills (18.7 vs 8.6), twice the return, and 91.6% instead of 77.8% right elements. The weapon head starts uniform after the reset, and the Stage 1 trunk already knows how to aim and move, so the agent only has to learn which element to load.
 - **Transfer wins fewer episodes (78.1% vs 93.1%).** The transferred agent is more aggressive: it moves 98% of the time, fights more enemies at once and dies 0.22 times per episode instead of 0.07. Two of its five seeds win 56–66% of episodes, the other three 84–94%. The return rewards kills more than survival, so PPO trades some survival for kills. The scratch agent wins more often because it engages less.
-- **No sign of reward hacking.** Aim shaping and the element credit together make up about a third of the return (Stage 2 transfer: 2.6 + 12.2 of 44.2). Both scale with useful shots: the credit is zero in expectation for a random weapon, and correct hits (+15.3) and kills (+9.4) grow in the same proportion. The agents fire 8.2 shots per 100 ticks, essentially the Striker's maximum of 8.3, and hold fire only 5–9% of the time.
+- **No sign of reward hacking.** Aim shaping and the element credit together make up about a third of the return (Stage 2 transfer: 2.6 + 12.2 of 44.2). Both are paid when a shot is fired, whether or not it hits; the credit doubles together with correct hits (+15.3) and kills (+9.4), and it is zero in expectation for a random weapon. The agents fire 8.2 shots per 100 ticks, essentially the Striker's maximum of 8.3, and hold fire only 5–9% of the time.
 
 ### 4.6.2 Stage 3 (two Strikers)
 
 Warm-started rows: actor cloned from `heuristic_calibrated`, 10 critic-only updates, then 4M ticks of RL with the tuned configuration. Scratch rows: standard hyperparameters (`configs/official/s3_*_scratch_std.yaml`), 16M ticks; only the two learners that led the pilot were scaled (below).
 
-| Run | Return [95% CI] | IQM | Win (%) | Kills / ep | Right element (%) | Core HP (%) | Deaths / ep | Move |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| HAA2C, cloned start | **84.87** [82.48, 87.26] | 84.99 | 63.1 | 37.5 | 91.4 | 21.4 | 1.1 | 0.76 |
-| MAT, cloned start | 84.31 [82.02, 87.08] | 83.97 | 63.1 | 35.9 | 90.0 | 17.8 | 0.4 | 0.58 |
-| MAPPO, cloned start | 81.96 [79.35, 84.99] | 81.54 | 61.3 | 36.0 | 90.1 | 19.5 | 0.4 | 0.38 |
-| HATRPO, cloned start | 79.23 [76.78, 81.77] | 79.08 | 61.3 | 35.2 | 89.9 | 21.4 | 0.5 | 0.29 |
-| HAPPO, cloned start | 79.01 [77.39, 80.54] | 79.06 | 56.9 | 34.4 | 90.6 | 17.9 | 0.3 | 0.29 |
-| MAPPO, scratch (16M ticks) | 22.68 [16.91, 28.83] | 21.41 | 1.2 | 12.8 | 82.8 | 0.3 | 0.5 | 0.94 |
-| MAT, scratch (16M ticks) | 20.11 [18.65, 21.78] | 20.07 | 0.0 | 11.6 | 82.6 | 0.0 | 0.3 | 0.95 |
-| *heuristic_calibrated* (96 ep.) | 87.59 [83.97, 91.15] | 92.19 | 78.1 | 37.9 | 94.1 | 21.1 | 0.02 | 0.23 |
+| Run | Return [95% CI] | IQM | Win (%) | Kills / ep | Right element (%) | Hit (%) | Core HP (%) | Deaths / ep | Move |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| HAA2C, cloned start | **84.87** [82.48, 87.26] | 84.99 | 63.1 | 37.5 | 91.4 | 57.6 | 21.4 | 1.1 | 0.76 |
+| MAT, cloned start | 84.31 [82.02, 87.08] | 83.97 | 63.1 | 35.9 | 90.0 | 55.0 | 17.8 | 0.4 | 0.58 |
+| MAPPO, cloned start | 81.96 [79.35, 84.99] | 81.54 | 61.3 | 36.0 | 90.1 | 55.8 | 19.5 | 0.4 | 0.38 |
+| HATRPO, cloned start | 79.23 [76.78, 81.77] | 79.08 | 61.3 | 35.2 | 89.9 | 55.7 | 21.4 | 0.5 | 0.29 |
+| HAPPO, cloned start | 79.01 [77.39, 80.54] | 79.06 | 56.9 | 34.4 | 90.6 | 54.1 | 17.9 | 0.3 | 0.29 |
+| MAPPO, scratch (16M ticks) | 22.68 [16.91, 28.83] | 21.41 | 1.2 | 12.8 | 82.8 | 38.4 | 0.3 | 0.5 | 0.94 |
+| MAT, scratch (16M ticks) | 20.11 [18.65, 21.78] | 20.07 | 0.0 | 11.6 | 82.6 | 37.7 | 0.0 | 0.3 | 0.95 |
+| *heuristic_calibrated* (96 ep.) | 87.59 [83.97, 91.15] | 92.19 | 78.1 | 37.9 | 94.1 | 53.9 | 21.1 | 0.02 | 0.23 |
 
 Scratch pilot (2 seeds, 8M ticks, mean final `val` return, the selection criterion): MAT 5.03, MAPPO 4.18, HAA2C 0.74, HAPPO −0.03, HATRPO −1.56 (`runs/pilot/stage3/selection.json`).
 
@@ -232,16 +232,16 @@ Scratch pilot (2 seeds, 8M ticks, mean final `val` return, the selection criteri
 
 Same protocol as Stage 3.
 
-| Run | Return [95% CI] | IQM | Win (%) | Kills / ep | Right element (%) | Core HP (%) | Deaths / ep | Move |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| MAPPO, cloned start | **107.90** [106.69, 109.11] | 108.04 | **88.1** | 56.1 | 90.1 | **49.1** | 0.1 | 0.70 |
-| HAA2C, cloned start | 103.95 [102.75, 105.16] | 104.02 | 85.6 | 55.0 | 88.6 | 48.5 | 0.2 | 0.73 |
-| MAT, cloned start | 100.93 [99.21, 102.93] | 100.70 | 70.0 | 52.9 | 87.5 | 30.1 | 0.0 | 0.34 |
-| HATRPO, cloned start | 99.40 [97.07, 102.04] | 98.84 | 73.8 | 52.8 | 87.5 | 36.0 | 0.1 | 0.38 |
-| HAPPO, cloned start | 91.63 [88.62, 95.52] | 90.92 | 63.7 | 49.2 | 85.2 | 30.9 | 0.2 | 0.42 |
-| MAPPO, scratch (16M ticks) | 34.32 [31.38, 37.58] | 33.96 | 5.6 | 22.8 | 70.7 | 1.0 | 0.2 | 0.91 |
-| MAT, scratch (16M ticks) | 32.23 [25.75, 38.37] | 33.01 | 6.2 | 22.2 | 71.4 | 2.0 | 0.2 | 0.87 |
-| *heuristic_calibrated* (96 ep.) | 100.17 [96.89, 103.34] | 103.68 | 75.0 | 52.3 | 89.9 | 31.0 | 0.2 | 0.34 |
+| Run | Return [95% CI] | IQM | Win (%) | Kills / ep | Right element (%) | Hit (%) | Core HP (%) | Deaths / ep | Move |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| MAPPO, cloned start | **107.90** [106.69, 109.11] | 108.04 | **88.1** | 56.1 | 90.1 | 57.3 | **49.1** | 0.1 | 0.70 |
+| HAA2C, cloned start | 103.95 [102.75, 105.16] | 104.02 | 85.6 | 55.0 | 88.6 | 57.9 | 48.5 | 0.2 | 0.73 |
+| MAT, cloned start | 100.93 [99.21, 102.93] | 100.70 | 70.0 | 52.9 | 87.5 | 57.6 | 30.1 | 0.0 | 0.34 |
+| HATRPO, cloned start | 99.40 [97.07, 102.04] | 98.84 | 73.8 | 52.8 | 87.5 | 57.4 | 36.0 | 0.1 | 0.38 |
+| HAPPO, cloned start | 91.63 [88.62, 95.52] | 90.92 | 63.7 | 49.2 | 85.2 | 56.2 | 30.9 | 0.2 | 0.42 |
+| MAPPO, scratch (16M ticks) | 34.32 [31.38, 37.58] | 33.96 | 5.6 | 22.8 | 70.7 | 42.8 | 1.0 | 0.2 | 0.91 |
+| MAT, scratch (16M ticks) | 32.23 [25.75, 38.37] | 33.01 | 6.2 | 22.2 | 71.4 | 44.0 | 2.0 | 0.2 | 0.87 |
+| *heuristic_calibrated* (96 ep.) | 100.17 [96.89, 103.34] | 103.68 | 75.0 | 52.3 | 89.9 | 55.2 | 31.0 | 0.2 | 0.34 |
 
 Scratch pilot (2 seeds, 8M ticks, mean final `val` return): MAPPO 4.01, MAT 2.92, HAPPO 0.84, HAA2C −1.18, HATRPO −1.68 (`runs/pilot/stage4/selection.json`).
 
@@ -253,7 +253,20 @@ Scratch pilot (2 seeds, 8M ticks, mean final `val` return): MAPPO 4.01, MAT 2.92
 
 ### 4.6.4 Replays
 
-Won held-out test episodes of the final policies, recorded with `scripts/enjoy.py --run <run> --episode <i> --record <file>`: [Stage 3, MAT started from the cloned script](assets/videos/stage3_mat.mp4) (test episode 2 of seed 2, Core at 21%) and [Stage 4, MAPPO started from the cloned script](assets/videos/stage4_mappo.mp4) (test episode 1 of seed 0, Core at 46%). Behaviour statistics of every analysed policy are in `docs/results/behaviour/`.
+Won held-out test episodes of the final policies, recorded at half game speed with `scripts/enjoy.py --run <run> --episode <i> --record <file> --frame-skip 1 --fps 30`. The missed shots of §4.6.5 are clearly visible in them: [Stage 3, MAT started from the cloned script](assets/videos/stage3_mat.mp4) (test episode 2 of seed 2, Core at 21%) and [Stage 4, MAPPO started from the cloned script](assets/videos/stage4_mappo.mp4) (test episode 1 of seed 0, Core at 46%). Behaviour statistics of every analysed policy are in `docs/results/behaviour/`.
+
+### 4.6.5 Shot Accuracy
+
+Hit is the share of fired shots that hit an enemy. The cloned-start learners hit about as often as the expert they started from (54–58% against 54–55%), and the scratch learners less (38–44%). Where the bullets end up, over 32 `test` episodes (`scripts/analyze_shots.py`, `docs/results/dev/shot_outcomes.json`; here Hit includes any body):
+
+| Stage | Policy | Hit (%) | Left arena (%) | Cover (%) | No enemy on the aim ray (%) | Hit when there was none (%) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| 3 | scripted expert | 55.9 | 30.4 | 13.6 | 24.6 | 17.6 |
+| 3 | MAT, cloned (replay seed) | 56.8 | 30.8 | 12.4 | 23.6 | 5.5 |
+| 4 | scripted expert | 55.9 | 28.9 | 15.2 | 23.7 | 22.2 |
+| 4 | MAPPO, cloned (replay seed) | 57.4 | 28.5 | 14.1 | 20.8 | 10.3 |
+
+There is no ammunition and a miss is nearly free (at most −0.004, only for an unaimed bullet that leaves the arena), and the agents fire close to the maximum rate. Why aimed shots miss has not been isolated. This is the first item for v2.3.
 
 ---
 
