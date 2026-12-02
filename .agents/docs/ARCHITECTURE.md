@@ -126,6 +126,8 @@ DotShot/
 
 Both wrappers take `env_overrides`, a dictionary of `StageConfig` fields applied on top of the stage preset. Experiments use it for ablations (for example `action_repeat: 1`) instead of editing the presets. The `info` dictionary carries `reward_components` (per-episode sums of every named term), `episode_length` and the behaviour audit.
 
+Experimental reward options (`shaping_on_hit`, `shot_cost`) are off by default.
+
 The layout of the observation, state and reward is specified in `docs/03-dotshot-simulator-spec.md`.
 
 ---

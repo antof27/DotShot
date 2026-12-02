@@ -298,9 +298,38 @@ Means over 3 seeds, with the range of Hit across seeds (`docs/results/dev/v23_pi
 
 **Neither change raised the hit rate.** Observing the bullets left it where it was. Paying shaping on hit lowered it, clearly on Stage 2 from scratch, where it also cut kills. On Stage 2 transfer all three variants won less often than the control, with a wide spread across seeds.
 
-In every run the agents fired 8.03–8.30 shots per 100 ticks, against a cooldown limit of 8.33. A miss costs at most −0.004 and a correct hit pays +0.22 before element credit and kills, so firing pays whenever the chance of a hit is above about 2%. Neither change touches that cost. We expect this to be why the agents do not select their shots, but the pilot does not test it.
+In every run the agents fired 8.03–8.30 shots per 100 ticks, against a cooldown limit of 8.33. A miss costs at most −0.004 and a correct hit pays +0.22 before element credit and kills, so firing pays whenever the chance of a hit is above about 2%. Neither change touches that cost. We expected this to be why the agents do not select their shots; §4.6.7 tests it.
 
 Limits: three seeds, one training length, and hyperparameters tuned for v2.2 (the observation grows from 166 to 238 values in two variants). The result does not show that these changes cannot help under other settings.
+
+### 4.6.7 v2.3 Pilot: a Cost per Shot
+
+The second pilot charges the shooter a fixed amount for every bullet fired (`shot_cost`, in the raw units of the reward table, off by default). It tests the explanation offered in §4.6.6. The agent still decides when to fire; nothing is blocked. For scale, a counter-element hit pays 2.2 before precision, element and kill terms.
+
+Same protocol as §4.6.6: tuned v2.2 PPO configurations, 4M ticks, seeds 0–2, the same 32 `val` episodes, code at `47ce625` (clean tree). A hit-rate cell reads "no shots" when no seed fired at all. Data: `docs/results/dev/v23_cost_pilot_val.json`.
+
+| Setting | Cost per shot | Hit (%) | Win (%) | Kills | Shots per 100 ticks | Deaths |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Stage 1 | 0 (v2.2) | 51.1 (44.6–55.0) | 100.0 | 20.6 | 8.20 | 0.00 |
+| Stage 1 | 0.5 | 50.2 (49.8–51.0) | 97.9 | 18.5 | 7.57 | 0.02 |
+| Stage 1 | 1.0 | 73.3 (72.3–74.4) | 99.0 | 19.6 | 5.46 | 0.01 |
+| Stage 1 | 2.0 | 27.6 (0.0–82.9) | 97.9 | 4.6 | 1.14 | 0.02 |
+| Stage 2 scratch | 0 (v2.2) | 32.6 (31.2–33.4) | 89.6 | 8.8 | 8.17 | 0.10 |
+| Stage 2 scratch | 0.5 | 45.3 (41.4–49.3) | 56.2 | 10.4 | 6.93 | 0.44 |
+| Stage 2 scratch | 1.0 | 63.2 (58.1–70.7) | 44.8 | 5.8 | 2.98 | 0.55 |
+| Stage 2 scratch | 2.0 | no shots | 100.0 | 0.0 | 0.00 | 0.00 |
+| Stage 2 transfer | 0 (v2.2) | 53.0 (49.0–57.1) | 85.4 | 19.1 | 8.26 | 0.15 |
+| Stage 2 transfer | 0.5 | 55.6 (52.4–58.9) | 53.1 | 17.0 | 8.00 | 0.47 |
+| Stage 2 transfer | 1.0 | 65.6 (63.4–67.1) | 32.3 | 16.4 | 6.65 | 0.68 |
+| Stage 2 transfer | 2.0 | 28.1 (0.0–84.2) | 67.7 | 3.3 | 1.39 | 0.32 |
+
+- **A cost makes the agents select their shots.** At 1.0, Stage 1 hit rate rose from 51% to 73% while wins stayed near 99% and kills fell by about one per episode.
+- **On Stage 2 the gain costs survival.** At 0.5 and 1.0 the hit rate rose (on transfer at 0.5 only within the seed spread), but the agents died far more often and won fewer episodes. Neither value is an improvement there.
+- **At 2.0 the behaviour degenerates.** All three Stage 2 scratch seeds never fired. They still "won" every episode, because Stages 1–2 count reaching the time limit alive as a win (§3.8): a policy that only dodges wins without killing anything. Some seeds on the other two settings also stopped firing. Win rate on Stages 1–2 therefore has to be read together with kills.
+
+A possible reason for the extra deaths, not tested: Stages 1–2 use only the individual terms, where dying costs 5.0 once and ends the stream of shot costs, so a death is worth about five shots at 1.0.
+
+No value is adopted. The v2.2 reward stays as it is.
 
 ---
 
@@ -321,6 +350,10 @@ Limits: three seeds, one training length, and hyperparameters tuned for v2.2 (th
 # v2.3 pilot (feat/v2.3-accuracy): Stage 1 and Stage 2 scratch first, then the transfers; add the other variants the same way
 .\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_obs_s1.yaml --config configs\v23\v23_obs_s2.yaml --seeds 0-2 --out runs\v23 --workers 6
 .\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_obs_s2transfer.yaml --seeds 0-2 --out runs\v23 --workers 3
+
+# v2.3 shot-cost pilot: same pattern with the cost05 / cost10 / cost20 configs
+.\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_cost10_s1.yaml --config configs\v23\v23_cost10_s2.yaml --seeds 0-2 --out runs\v23 --workers 6
+.\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_cost10_s2transfer.yaml --seeds 0-2 --out runs\v23 --workers 3
 
 # Tables and curves
 .\.venv\Scripts\python.exe scripts\report_final.py --stage 3 --runs runs\final\stage3 --baselines runs\baselines\stage3 --out docs\results\final_stage3.json --figure docs\assets\figures\final_stage3_curves.png

@@ -207,6 +207,8 @@ Three shaping terms were redesigned in v2.2 after they were caught teaching the 
 
 A second experimental option, `shaping_on_hit` (off by default), holds `aim_shaping` and `fire_element_credit` on the bullet and pays them only if it hits an enemy, with the element judged on the enemy actually hit. It did not improve shot accuracy in the pilot of §4.6.6.
 
+A third experimental option, `shot_cost` (off by default), subtracts a fixed amount from the shooter's individual terms for every bullet fired. It raised the hit rate, but on Stage 2 it also cost survival, and at 2.0 agents stopped firing (§4.6.7).
+
 An optional potential-based guard term (`guard_potential_coef`, off by default) adds $\gamma\,\Phi(s') - \Phi(s)$, with $\Phi$ the negative mean distance of live agents to the Core. Potential-based shaping leaves the optimal policy unchanged [@ng1999shaping]. It did not speed up learning in our tests (§4.4) and is not used in any reported run.
 
 ---

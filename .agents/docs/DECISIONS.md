@@ -71,6 +71,6 @@ The decisions that shape DotShot and its benchmark suite as they stand today. Ea
 ## ADR-010: Shot Accuracy Is Pursued Through What Agents Perceive and Are Paid For
 - **Status:** Accepted (pilot options not adopted as defaults)
 - **Context:** About half of the shots of the v2.2 policies miss. An engine rule or action mask could remove bad shots, but the improvement would then not be learned.
-- **Decision:** No rule, mask or replay filter is added to decide when an agent may shoot. Two options were added to `StageConfig`, both off by default: `ally_projectile_obs` and `shaping_on_hit`.
+- **Decision:** No rule, mask or replay filter is added to decide when an agent may shoot. Three options were added to `StageConfig`, all off by default: `ally_projectile_obs`, `shaping_on_hit` and `shot_cost`.
 - **Alternatives Rejected:** Refusing shots at enemies that bullets in flight will already kill. (The v2.2 limit of two own bullets in flight per enemy predates this decision and is unchanged.)
-- **Consequences:** The pilot (log §4.6.6) found no gain from either option. v2.2 behaviour and results are unchanged.
+- **Consequences:** Observation and on-hit shaping gave no gain (log §4.6.6). A cost per shot raised the hit rate but traded away survival on Stage 2 or, at the highest value, stopped the agents firing (log §4.6.7). v2.2 behaviour and results are unchanged.
