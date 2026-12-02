@@ -1,0 +1,50 @@
+{
+  "3:heuristic_calibrated": {
+    "stage": 3,
+    "episodes": 32,
+    "split": "test",
+    "shots_per_episode": 296.5,
+    "hit_pct": 55.9,
+    "left_arena_pct": 30.4,
+    "cover_pct": 13.6,
+    "no_target_pct": 24.6,
+    "hit_pct_with_target": 68.4,
+    "hit_pct_without_target": 17.6
+  },
+  "3:runs/final/stage3/s3_mat_bc/seed_2": {
+    "stage": 3,
+    "episodes": 32,
+    "split": "test",
+    "shots_per_episode": 281.4,
+    "hit_pct": 56.8,
+    "left_arena_pct": 30.8,
+    "cover_pct": 12.4,
+    "no_target_pct": 23.6,
+    "hit_pct_with_target": 72.7,
+    "hit_pct_without_target": 5.5
+  },
+  "4:heuristic_calibrated": {
+    "stage": 4,
+    "episodes": 32,
+    "split": "test",
+    "shots_per_episode": 446.4,
+    "hit_pct": 55.9,
+    "left_arena_pct": 28.9,
+    "cover_pct": 15.2,
+    "no_target_pct": 23.7,
+    "hit_pct_with_target": 66.3,
+    "hit_pct_without_target": 22.2
+  },
+  "4:runs/final/stage4/s4_harl_mappo_bc/seed_0": {
+    "stage": 4,
+    "episodes": 32,
+    "split": "test",
+    "shots_per_episode": 448.2,
+    "hit_pct": 57.4,
+    "left_arena_pct": 28.5,
+    "cover_pct": 14.1,
+    "no_target_pct": 20.8,
+    "hit_pct_with_target": 69.8,
+    "hit_pct_without_target": 10.3
+  }
+}
