@@ -101,6 +101,8 @@ DotShot/
 |   |-- monitor_runs.py           # Learning curves plus behaviour flags
 |   |-- report_final.py           # Final tables and figures
 |   |-- check_gate.py             # Learner vs baselines acceptance check
+|   |-- analyze_behaviour.py      # Positions, weapon choice, abilities, Core HP over time
+|   |-- analyze_shots.py          # Where fired bullets end up
 |   |-- enjoy.py                  # Manual play and policy replay, MP4 export
 |   `-- validate_docs.py          # Citation and link checks
 |-- tests/
