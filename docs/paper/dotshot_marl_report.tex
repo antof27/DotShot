@@ -413,7 +413,7 @@ Table~\ref{tab:results-stage12} and Figure~\ref{fig:results-stage12} show the si
 
 The transferred policy wins fewer episodes, though: 78.1\% against 93.1\%. It is more aggressive. It moves 98\% of the time, engages more enemies at once and dies three times as often (0.22 against 0.07 deaths per episode); two of its five seeds win only 56--66\% of their episodes. The reward pays more for kills than for survival, and PPO follows it. A ranking by return alone would hide this trade-off.
 
-Shaping does not explain the gains. Aim shaping and the element credit together make up about a third of the transferred policy's return ($2.6 + 12.2$ of $44.2$). Both grow only with useful shots: the credit has zero expectation for a random weapon, and correct hits ($+15.3$) and kills ($+9.4$) rise in the same proportion. The agents fire 8.2 shots per 100 ticks, close to the Striker's maximum of 8.3.
+Shaping does not explain the gains. Aim shaping and the element credit together make up about a third of the transferred policy's return ($2.6 + 12.2$ of $44.2$). Both are paid when a shot is fired, whether or not it hits: aim shaping rewards aiming near the lead point of the priority threat, and the element credit needs an enemy on the aim ray, with zero expectation for a random weapon. The credit still tracks real hits here: it doubles together with correct hits ($+15.3$) and kills ($+9.4$). The agents fire 8.2 shots per 100 ticks, close to the Striker's maximum of 8.3.
 
 \subsection{Stage 3: Two Strikers Defending the Core}
 \label{sec:results-stage3}
@@ -422,24 +422,24 @@ On Stages 3--4 every learner is trained twice. Runs started from the cloned scri
 
 \begin{table}[t]
 \centering
-\caption{Stage 3 results (5 seeds, 32 test episodes each). Cloned rows: 4M ticks of RL after behaviour cloning; scratch rows: 16M ticks. The scripted reference is scored on 96 test episodes.}
+\caption{Stage 3 results (5 seeds, 32 test episodes each). Cloned rows: 4M ticks of RL after behaviour cloning; scratch rows: 16M ticks. The scripted reference is scored on 96 test episodes. Right element is the share of enemy hits made with the counter element; Hit is the share of fired shots that hit an enemy.}
 \label{tab:results-stage3}
 \small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Run & Return [95\% CI] & Win & Kills & Right element & Core HP & Deaths & Moving \\
+Run & Return [95\% CI] & Win & Kills & Right element & Hit & Core HP & Deaths & Moving \\
 \midrule
-HAA2C, cloned & $\mathbf{84.87}\;[82.48, 87.26]$ & 63.1\% & 37.5 & 91.4\% & 21.4\% & 1.1 & 76\% \\
-MAT, cloned & $84.31\;[82.02, 87.08]$ & 63.1\% & 35.9 & 90.0\% & 17.8\% & 0.4 & 58\% \\
-MAPPO, cloned & $81.96\;[79.35, 84.99]$ & 61.3\% & 36.0 & 90.1\% & 19.5\% & 0.4 & 38\% \\
-HATRPO, cloned & $79.23\;[76.78, 81.77]$ & 61.3\% & 35.2 & 89.9\% & 21.4\% & 0.5 & 29\% \\
-HAPPO, cloned & $79.01\;[77.39, 80.54]$ & 56.9\% & 34.4 & 90.6\% & 17.9\% & 0.3 & 29\% \\
+HAA2C, cloned & $\mathbf{84.87}\;[82.48, 87.26]$ & 63.1\% & 37.5 & 91.4\% & 57.6\% & 21.4\% & 1.1 & 76\% \\
+MAT, cloned & $84.31\;[82.02, 87.08]$ & 63.1\% & 35.9 & 90.0\% & 55.0\% & 17.8\% & 0.4 & 58\% \\
+MAPPO, cloned & $81.96\;[79.35, 84.99]$ & 61.3\% & 36.0 & 90.1\% & 55.8\% & 19.5\% & 0.4 & 38\% \\
+HATRPO, cloned & $79.23\;[76.78, 81.77]$ & 61.3\% & 35.2 & 89.9\% & 55.7\% & 21.4\% & 0.5 & 29\% \\
+HAPPO, cloned & $79.01\;[77.39, 80.54]$ & 56.9\% & 34.4 & 90.6\% & 54.1\% & 17.9\% & 0.3 & 29\% \\
 \midrule
-MAPPO, scratch & $22.68\;[16.91, 28.83]$ & 1.2\% & 12.8 & 82.8\% & 0.3\% & 0.5 & 94\% \\
-MAT, scratch & $20.11\;[18.65, 21.78]$ & 0.0\% & 11.6 & 82.6\% & 0.0\% & 0.3 & 95\% \\
+MAPPO, scratch & $22.68\;[16.91, 28.83]$ & 1.2\% & 12.8 & 82.8\% & 38.4\% & 0.3\% & 0.5 & 94\% \\
+MAT, scratch & $20.11\;[18.65, 21.78]$ & 0.0\% & 11.6 & 82.6\% & 37.7\% & 0.0\% & 0.3 & 95\% \\
 \midrule
-scripted reference & $87.59\;[83.97, 91.15]$ & 78.1\% & 37.9 & 94.1\% & 21.1\% & 0.02 & 23\% \\
+scripted reference & $87.59\;[83.97, 91.15]$ & 78.1\% & 37.9 & 94.1\% & 53.9\% & 21.1\% & 0.02 & 23\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -511,24 +511,24 @@ Stage 4 follows the Stage 3 protocol. The scratch pilot ranked MAPPO first (4.01
 
 \begin{table}[t]
 \centering
-\caption{Stage 4 results (5 seeds, 32 test episodes each). Cloned rows: 4M ticks of RL after behaviour cloning; scratch rows: 16M ticks. The scripted reference is scored on 96 test episodes.}
+\caption{Stage 4 results, with the setup and columns of Table~\ref{tab:results-stage3}.}
 \label{tab:results-stage4}
 \small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Run & Return [95\% CI] & Win & Kills & Right element & Core HP & Deaths & Moving \\
+Run & Return [95\% CI] & Win & Kills & Right element & Hit & Core HP & Deaths & Moving \\
 \midrule
-MAPPO, cloned & $\mathbf{107.90}\;[106.69, 109.11]$ & \textbf{88.1\%} & 56.1 & 90.1\% & \textbf{49.1\%} & 0.1 & 70\% \\
-HAA2C, cloned & $103.95\;[102.75, 105.16]$ & 85.6\% & 55.0 & 88.6\% & 48.5\% & 0.2 & 73\% \\
-MAT, cloned & $100.93\;[99.21, 102.93]$ & 70.0\% & 52.9 & 87.5\% & 30.1\% & 0.0 & 34\% \\
-HATRPO, cloned & $99.40\;[97.07, 102.04]$ & 73.8\% & 52.8 & 87.5\% & 36.0\% & 0.1 & 38\% \\
-HAPPO, cloned & $91.63\;[88.62, 95.52]$ & 63.7\% & 49.2 & 85.2\% & 30.9\% & 0.2 & 42\% \\
+MAPPO, cloned & $\mathbf{107.90}\;[106.69, 109.11]$ & \textbf{88.1\%} & 56.1 & 90.1\% & 57.3\% & \textbf{49.1\%} & 0.1 & 70\% \\
+HAA2C, cloned & $103.95\;[102.75, 105.16]$ & 85.6\% & 55.0 & 88.6\% & 57.9\% & 48.5\% & 0.2 & 73\% \\
+MAT, cloned & $100.93\;[99.21, 102.93]$ & 70.0\% & 52.9 & 87.5\% & 57.6\% & 30.1\% & 0.0 & 34\% \\
+HATRPO, cloned & $99.40\;[97.07, 102.04]$ & 73.8\% & 52.8 & 87.5\% & 57.4\% & 36.0\% & 0.1 & 38\% \\
+HAPPO, cloned & $91.63\;[88.62, 95.52]$ & 63.7\% & 49.2 & 85.2\% & 56.2\% & 30.9\% & 0.2 & 42\% \\
 \midrule
-MAPPO, scratch & $34.32\;[31.38, 37.58]$ & 5.6\% & 22.8 & 70.7\% & 1.0\% & 0.2 & 91\% \\
-MAT, scratch & $32.23\;[25.75, 38.37]$ & 6.2\% & 22.2 & 71.4\% & 2.0\% & 0.2 & 87\% \\
+MAPPO, scratch & $34.32\;[31.38, 37.58]$ & 5.6\% & 22.8 & 70.7\% & 42.8\% & 1.0\% & 0.2 & 91\% \\
+MAT, scratch & $32.23\;[25.75, 38.37]$ & 6.2\% & 22.2 & 71.4\% & 44.0\% & 2.0\% & 0.2 & 87\% \\
 \midrule
-scripted reference & $100.17\;[96.89, 103.34]$ & 75.0\% & 52.3 & 89.9\% & 31.0\% & 0.2 & 34\% \\
+scripted reference & $100.17\;[96.89, 103.34]$ & 75.0\% & 52.3 & 89.9\% & 55.2\% & 31.0\% & 0.2 & 34\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -612,6 +612,7 @@ The screenshots in Figure~\ref{fig:shots-stage4} show the squad's main strength 
     \item \textbf{Tuning.} Stage 4 studies were stopped at 16 trials instead of 24. Scratch hyperparameters were not tuned, because the search could not rank them at its budget; all scratch runs share one standard configuration. Stage 2 transfer trials were effectively single-seed because of a seeding bug that was fixed before the final runs.
     \item \textbf{Statistics.} Five seeds give wide intervals on win rates; differences of a few points between learners are within noise, as the overlapping intervals show.
     \item \textbf{The expert.} The demonstrations come from one scripted policy. The cloned-start results show how much RL adds on top of that policy, which says little about learning from weaker demonstrations or from none.
+    \item \textbf{Shot efficiency.} The agents miss almost half of their shots, which is easy to see in the replays. The scripted expert hits with 53.9\% (Stage 3) and 55.2\% (Stage 4) of its shots, the cloned-start learners with 54--58\% and the scratch learners with 38--44\%; on Stages 1 and 2 the final PPO policies hit with 50.8\% and 53.9\% (transferred) of theirs. Over 32 test episodes of the expert on each cooperative stage, about 30\% of bullets left the arena, 14--15\% ended in cover and about a quarter were fired with no enemy on the aim ray. The reward makes this cheap: there is no ammunition, and a miss costs at most 0.004, only when an unaimed bullet leaves the arena. We did not isolate why aimed shots miss. Improving accuracy needs a change of rules or reward and new training, which this report does not do.
     \item \textbf{MAT at execution time.} MAT decodes the agents' actions one after another from all observations, so it is not a decentralized policy; the HARL learners are.
 \end{itemize}
 

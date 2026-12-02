@@ -36,7 +36,7 @@ Final policies, 5 seeds each, 32 held-out test episodes per seed. Return: mean o
 - From scratch, the learners that share parameters across agents (MAPPO, MAT) learn fastest, but 16M ticks are not enough to defend the Core reliably.
 - On the heterogeneous Stage 4, the shared-actor MAPPO beats HAPPO and HATRPO, the methods designed for heterogeneous teams.
 
-Replays of won held-out test episodes: [Stage 3, MAT](docs/assets/videos/stage3_mat.mp4) and [Stage 4, MAPPO](docs/assets/videos/stage4_mappo.mp4).
+Replays of won held-out test episodes, at half game speed: [Stage 3, MAT](docs/assets/videos/stage3_mat.mp4) and [Stage 4, MAPPO](docs/assets/videos/stage4_mappo.mp4). You will see many shots miss: the cooperative policies started from the cloned script hit with 54–58% of their shots, about as often as the scripted expert ([details](docs/04-experiments-log.md)). Improving this is planned for v2.3.
 
 Every learner, tables, learning curves, behaviour analysis and screenshots: [experiment log](docs/04-experiments-log.md) and [report](docs/paper/dotshot_marl_report.pdf).
 
@@ -90,8 +90,8 @@ PyTorch with CUDA is only needed for MAT; the simulator, SB3 and HARL run faster
 .\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\official\s3_harl_mappo_bc.yaml --seeds 0-4 --out runs\final\stage3 --workers 5
 
 # Replay a trained run on a held-out test episode, or record it
-.\.venv\Scripts\python.exe scripts\enjoy.py --run runsinal\stage4\s4_harl_mappo_bc\seed_0
-.\.venv\Scripts\python.exe scripts\enjoy.py --run runsinal\stage4\s4_harl_mappo_bc\seed_0 --record stage4.mp4
+.\.venv\Scripts\python.exe scripts\enjoy.py --run runs\final\stage4\s4_harl_mappo_bc\seed_0
+.\.venv\Scripts\python.exe scripts\enjoy.py --run runs\final\stage4\s4_harl_mappo_bc\seed_0 --record stage4.mp4
 
 # Watch training curves and behaviour flags
 .\.venv\Scripts\python.exe scripts\monitor_runs.py runs\final\stage3

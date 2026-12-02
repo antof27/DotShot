@@ -16,6 +16,7 @@ Released on `main` as v2.2. All experiments of the current round are finished an
 
 ## Possible next steps
 
+0. **v2.3, shot accuracy** (priority): about half of the shots miss (log §4.6.5). Find why aimed shots miss, then try a rule or reward change on a separate branch.
 1. Longer scratch runs on Stages 3–4 (24M ticks and beyond); the curves are still rising at 16M.
 2. A curriculum that carries the Stage 2 policy into the cooperative stages.
 3. Cloning from weaker experts, to measure how much of the cloned-start result depends on the demonstrations.
@@ -23,6 +24,7 @@ Released on `main` as v2.2. All experiments of the current round are finished an
 
 ## Known limitations
 
+- (2026-12-02) Shot accuracy is now tabulated: 54–58% for the cloned-start learners, 38–44% from scratch. Replays are recorded at half speed.
 - Scratch hyperparameters for Stages 3–4 are not tuned (one standard configuration for all learners).
 - Only the two learners that led each scratch pilot were trained at 16M ticks.
 - MAT needs every agent's observation at execution time; it is not a decentralized policy.
