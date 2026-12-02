@@ -67,3 +67,10 @@ The decisions that shape DotShot and its benchmark suite as they stand today. Ea
 - **Decision:** Twelve studies (Stages 1–2 PPO; Stages 3–4 × MAPPO, HAPPO, HATRPO, HAA2C, MAT), 24 trials each, multivariate TPE with Hyperband pruning from 1M to 4M ticks. Full-budget trials train two seeds, and the objective is the mean final-policy return on 32 `val` episodes. The warm start is a searched parameter, and the best trial of each kind is exported. Storage is an Optuna journal file, because the workstation's application control blocks the SQLAlchemy extensions SQLite storage needs.
 - **Alternatives Rejected:** Sharing one configuration across learners; tuning at the full final budget (several times the compute).
 - **Consequences:** Scratch configurations for Stages 3–4 are chosen at 4M ticks, where scratch learners barely leave the random level; this is reported as a limitation.
+
+## ADR-010: Shot Accuracy Is Pursued Through What Agents Perceive and Are Paid For
+- **Status:** Accepted (pilot options not adopted as defaults)
+- **Context:** About half of the shots of the v2.2 policies miss. An engine rule or action mask could remove bad shots, but the improvement would then not be learned.
+- **Decision:** No rule, mask or replay filter is added to decide when an agent may shoot. Two options were added to `StageConfig`, both off by default: `ally_projectile_obs` and `shaping_on_hit`.
+- **Alternatives Rejected:** Refusing shots at enemies that bullets in flight will already kill. (The v2.2 limit of two own bullets in flight per enemy predates this decision and is unchanged.)
+- **Consequences:** The pilot (log §4.6.6) found no gain from either option. v2.2 behaviour and results are unchanged.

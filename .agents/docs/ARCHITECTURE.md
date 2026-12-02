@@ -118,6 +118,7 @@ DotShot/
 | :--- | :--- | :--- |
 | Wrapper | `DotShotSingleEnv` (Gymnasium) | `DotShotParallelEnv` (PettingZoo) |
 | Observation | `Box(-1, 1, (166,))` | per agent `Box(-1, 1, (166,))` |
+| Observation with `ally_projectile_obs` (experimental) | `(238,)` | `(238,)` |
 | Global state | – | `state()`: 241 (Stage 3), 287 (Stage 4) |
 | Action | `MultiDiscrete([3, 3, 32, 4])` | per agent `MultiDiscrete([3, 3, 32, 4])` |
 | One `step` | 8 ticks (`action_repeat`) | 8 ticks |

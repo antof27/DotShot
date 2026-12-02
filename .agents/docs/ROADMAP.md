@@ -16,7 +16,7 @@ Released on `main` as v2.2. All experiments of the current round are finished an
 
 ## Possible next steps
 
-0. **v2.3, shot accuracy** (priority): about half of the shots miss (log §4.6.5). Find why aimed shots miss, then try a rule or reward change on a separate branch.
+0. **v2.3, shot accuracy** (priority, branch `feat/v2.3-accuracy`): about half of the shots miss (log §4.6.5). The first pilot (log §4.6.6: friendly bullets observed, shaping paid on hit) found no gain. Candidate next step: give each shot a small cost in the reward and check that agents do not stop firing. No rules or action masks (ADR-010).
 1. Longer scratch runs on Stages 3–4 (24M ticks and beyond); the curves are still rising at 16M.
 2. A curriculum that carries the Stage 2 policy into the cooperative stages.
 3. Cloning from weaker experts, to measure how much of the cloned-start result depends on the demonstrations.

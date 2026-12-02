@@ -130,6 +130,8 @@ Each agent sees a vector in $[-1, 1]^{166}$ built from its own point of view. On
 
 Blocks 6–8 are new in v2.2. Without block 6 an agent could not dodge, because enemy bullets were invisible to it. Block 8 tells the agent which element it is pointing at, so element choice can be read off the input instead of being inferred from the enemy list.
 
+An experimental option, `ally_projectile_obs` (off by default and unused in v2.2 results), appends 8 × 9 values for the nearest friendly bullets in flight within vision range: relative position, velocity, element (one-hot 3), own-or-teammate flag (+1 / −1) and present flag. The observation then has 238 values.
+
 ## 3.6 Global State $s$ (centralised critics only)
 
 Centralised critics (HARL's EP critic and MAT's value head) receive a noise-free state of size `16 n + 5 + 15 · max_enemies + 80 + 4`: 241 on Stage 3 and 287 on Stage 4.
@@ -202,6 +204,8 @@ Three shaping terms were redesigned in v2.2 after they were caught teaching the 
 - **Aim shaping is paid only on firing ticks.** In v2.1 it was paid every tick for pointing at the current position of the nearest enemy, whether or not the agent fired. In the Phase 1 gate run it out-paid correct hits 3.6 to 1, so a learner could collect it without ever shooting well. It now rewards a shot aimed where the most urgent enemy *will be*: the lead point of the enemy closest to the Core when one is within 300 px of it, otherwise of the nearest visible enemy.
 - **The element credit has zero mean.** Paying it at fire time gives the weapon branch an immediate signal; otherwise it only learns from hits that land many ticks later. A symmetric ±0.6 version taught agents to hold fire (40% of actions), because a shot with an uncertain element had negative expected value. With +c for the counter element and −c/2 otherwise, a uniformly random weapon earns exactly zero in expectation (one right element out of three), so the term teaches element choice without discouraging fire.
 - **Misses into pillars are free.** Only bullets that leave the arena unaimed are penalised.
+
+A second experimental option, `shaping_on_hit` (off by default), holds `aim_shaping` and `fire_element_credit` on the bullet and pays them only if it hits an enemy, with the element judged on the enemy actually hit. It did not improve shot accuracy in the pilot of §4.6.6.
 
 An optional potential-based guard term (`guard_potential_coef`, off by default) adds $\gamma\,\Phi(s') - \Phi(s)$, with $\Phi$ the negative mean distance of live agents to the Core. Potential-based shaping leaves the optimal policy unchanged [@ng1999shaping]. It did not speed up learning in our tests (§4.4) and is not used in any reported run.
 

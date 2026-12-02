@@ -268,6 +268,40 @@ Hit is the share of fired shots that hit an enemy. The cloned-start learners hit
 
 There is no ammunition and a miss is nearly free (at most −0.004, only for an unaimed bullet that leaves the arena), and the agents fire close to the maximum rate. Why aimed shots miss has not been isolated. This is the first item for v2.3.
 
+### 4.6.6 v2.3 Pilot: Seeing Friendly Bullets and Paying Shaping on Hit
+
+A pilot on the `feat/v2.3-accuracy` branch tested two changes that add no rule on what an agent may do (ADR-010):
+
+- **bullets observed** (`ally_projectile_obs`): the 8 nearest friendly bullets in flight are appended to the observation;
+- **shaping on hit** (`shaping_on_hit`): aim shaping and element credit are paid when the bullet hits an enemy, not when it is fired.
+
+A diagnosis with the scripted expert (Stage 3, 32 `val` episodes, 54.3% of shots hit) had shown that about 24% of all shots went to an enemy that earlier bullets then killed. The agents could not see those bullets.
+
+Setup: PPO with the tuned v2.2 configurations (`configs/v23/`), 4M ticks, seeds 0–2, 6 CPU workers on the workstation of §4.1. Each transfer run starts from the Stage 1 run of the same variant and seed. The control is the v2.2 final checkpoints of the same seeds. Every row is scored on the same 32 `val` episodes; `test` was not used. The runs were launched from the code committed as `78d3c4a` (their recorded SHA is the parent, `9b9e05a`, with a dirty tree).
+
+Means over 3 seeds, with the range of Hit across seeds (`docs/results/dev/v23_pilot_val.json`). Returns are left out because the reward differs between variants.
+
+| Setting | Variant | Hit (%) | Win (%) | Kills | Hold fire (%) | Correct element (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Stage 1 | v2.2 (control) | 51.1 (44.6–55.0) | 100.0 | 20.6 | 8.7 | 100.0 |
+| Stage 1 | bullets observed | 50.3 (49.4–51.5) | 100.0 | 20.5 | 7.9 | 100.0 |
+| Stage 1 | shaping on hit | 47.6 (44.5–50.1) | 100.0 | 19.2 | 7.0 | 99.9 |
+| Stage 1 | both | 44.9 (42.4–47.6) | 97.9 | 18.0 | 9.6 | 99.9 |
+| Stage 2 scratch | v2.2 (control) | 32.6 (31.2–33.4) | 89.6 | 8.8 | 5.9 | 78.0 |
+| Stage 2 scratch | bullets observed | 31.9 (29.7–35.0) | 83.3 | 8.8 | 3.6 | 78.9 |
+| Stage 2 scratch | shaping on hit | 27.6 (27.2–27.9) | 96.9 | 6.9 | 3.5 | 73.4 |
+| Stage 2 scratch | both | 28.8 (28.2–29.7) | 91.7 | 7.0 | 6.7 | 73.4 |
+| Stage 2 transfer | v2.2 (control) | 53.0 (49.0–57.1) | 85.4 | 19.1 | 4.7 | 92.9 |
+| Stage 2 transfer | bullets observed | 52.4 (49.8–54.3) | 66.7 | 17.6 | 5.7 | 92.6 |
+| Stage 2 transfer | shaping on hit | 51.6 (48.2–55.3) | 69.8 | 17.7 | 9.2 | 92.8 |
+| Stage 2 transfer | both | 49.7 (46.9–52.4) | 75.0 | 16.3 | 4.5 | 89.4 |
+
+**Neither change raised the hit rate.** Observing the bullets left it where it was. Paying shaping on hit lowered it, clearly on Stage 2 from scratch, where it also cut kills. On Stage 2 transfer all three variants won less often than the control, with a wide spread across seeds.
+
+In every run the agents fired 8.03–8.30 shots per 100 ticks, against a cooldown limit of 8.33. A miss costs at most −0.004 and a correct hit pays +0.22 before element credit and kills, so firing pays whenever the chance of a hit is above about 2%. Neither change touches that cost. We expect this to be why the agents do not select their shots, but the pilot does not test it.
+
+Limits: three seeds, one training length, and hyperparameters tuned for v2.2 (the observation grows from 166 to 238 values in two variants). The result does not show that these changes cannot help under other settings.
+
 ---
 
 ## 4.7 Reproducing
@@ -283,6 +317,10 @@ There is no ammunition and a miss is nearly free (at most −0.004, only for an 
 # Final runs, 5 seeds; Stage 2 transfer starts from the Stage 1 run with the same seed
 .\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\official\s1_sb3_ppo_scratch.yaml --seeds 0-4 --out runs\final\stage1 --workers 5
 .\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\official\s2_sb3_ppo_transfer.yaml --seeds 0-4 --out runs\final\stage2 --workers 5 --set "init_model_path=runs/final/stage1/s1_sb3_ppo_scratch/seed_{seed}/checkpoints/final.zip"
+
+# v2.3 pilot (feat/v2.3-accuracy): Stage 1 and Stage 2 scratch first, then the transfers; add the other variants the same way
+.\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_obs_s1.yaml --config configs\v23\v23_obs_s2.yaml --seeds 0-2 --out runs\v23 --workers 6
+.\.venv\Scripts\python.exe scripts\run_jobs.py --config configs\v23\v23_obs_s2transfer.yaml --seeds 0-2 --out runs\v23 --workers 3
 
 # Tables and curves
 .\.venv\Scripts\python.exe scripts\report_final.py --stage 3 --runs runs\final\stage3 --baselines runs\baselines\stage3 --out docs\results\final_stage3.json --figure docs\assets\figures\final_stage3_curves.png

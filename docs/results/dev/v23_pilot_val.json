@@ -1,0 +1,365 @@
+{
+  "split": "val",
+  "episodes": 32,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cells": {
+    "s1": {
+      "v2.2": [
+        {
+          "hit_accuracy": 0.4463490938586414,
+          "win_rate": 1.0,
+          "kills": 17.5625,
+          "hold_frac": 0.13,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.029166666666667,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.5380329282265588,
+          "win_rate": 1.0,
+          "kills": 21.84375,
+          "hold_frac": 0.035583333333333335,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.279166666666667,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.5496563482134028,
+          "win_rate": 1.0,
+          "kills": 22.3125,
+          "hold_frac": 0.09666666666666668,
+          "elemental_accuracy": 0.9991197183098591,
+          "shots_per_100": 8.287500000000001,
+          "deaths": 0.0
+        }
+      ],
+      "obs": [
+        {
+          "hit_accuracy": 0.5146358191138811,
+          "win_rate": 1.0,
+          "kills": 21.0,
+          "hold_frac": 0.05516666666666666,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.2625,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.501479358525407,
+          "win_rate": 1.0,
+          "kills": 20.375,
+          "hold_frac": 0.12741666666666668,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.283333333333335,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.4939648246626698,
+          "win_rate": 1.0,
+          "kills": 20.0625,
+          "hold_frac": 0.05358333333333334,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.260416666666668,
+          "deaths": 0.0
+        }
+      ],
+      "reward": [
+        {
+          "hit_accuracy": 0.44478137726958444,
+          "win_rate": 1.0,
+          "kills": 17.875,
+          "hold_frac": 0.07075000000000001,
+          "elemental_accuracy": 0.9988839285714286,
+          "shots_per_100": 8.25625,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.483620175050481,
+          "win_rate": 1.0,
+          "kills": 19.65625,
+          "hold_frac": 0.058166666666666665,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.28125,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.5009876134461613,
+          "win_rate": 1.0,
+          "kills": 20.1875,
+          "hold_frac": 0.08041666666666666,
+          "elemental_accuracy": 0.9995039682539683,
+          "shots_per_100": 8.185416666666665,
+          "deaths": 0.0
+        }
+      ],
+      "both": [
+        {
+          "hit_accuracy": 0.47620634515011195,
+          "win_rate": 1.0,
+          "kills": 19.34375,
+          "hold_frac": 0.09466666666666668,
+          "elemental_accuracy": 1.0,
+          "shots_per_100": 8.252083333333335,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.44536174462658995,
+          "win_rate": 0.9375,
+          "kills": 17.6875,
+          "hold_frac": 0.061034756431308165,
+          "elemental_accuracy": 0.9995265151515151,
+          "shots_per_100": 8.244795087575259,
+          "deaths": 0.0625
+        },
+        {
+          "hit_accuracy": 0.4241164843492151,
+          "win_rate": 1.0,
+          "kills": 16.875,
+          "hold_frac": 0.1315,
+          "elemental_accuracy": 0.9987862933634992,
+          "shots_per_100": 8.135416666666666,
+          "deaths": 0.0
+        }
+      ]
+    },
+    "s2": {
+      "v2.2": [
+        {
+          "hit_accuracy": 0.33422746426871786,
+          "win_rate": 0.90625,
+          "kills": 9.15625,
+          "hold_frac": 0.07078187319647317,
+          "elemental_accuracy": 0.7894616567015795,
+          "shots_per_100": 8.153510134257083,
+          "deaths": 0.09375
+        },
+        {
+          "hit_accuracy": 0.3116610900019528,
+          "win_rate": 0.96875,
+          "kills": 8.34375,
+          "hold_frac": 0.06416790398416233,
+          "elemental_accuracy": 0.7627485992119868,
+          "shots_per_100": 8.152197785201682,
+          "deaths": 0.03125
+        },
+        {
+          "hit_accuracy": 0.33105473549878695,
+          "win_rate": 0.8125,
+          "kills": 8.84375,
+          "hold_frac": 0.04084915761735995,
+          "elemental_accuracy": 0.7892433897218697,
+          "shots_per_100": 8.190167569108592,
+          "deaths": 0.1875
+        }
+      ],
+      "obs": [
+        {
+          "hit_accuracy": 0.34993971676585195,
+          "win_rate": 0.71875,
+          "kills": 9.6875,
+          "hold_frac": 0.05963862917119965,
+          "elemental_accuracy": 0.7831497351337978,
+          "shots_per_100": 8.226161159297073,
+          "deaths": 0.28125
+        },
+        {
+          "hit_accuracy": 0.3091620755287494,
+          "win_rate": 0.90625,
+          "kills": 8.59375,
+          "hold_frac": 0.0067717326892423315,
+          "elemental_accuracy": 0.8115438833068683,
+          "shots_per_100": 8.304207517166564,
+          "deaths": 0.09375
+        },
+        {
+          "hit_accuracy": 0.29666475586727814,
+          "win_rate": 0.875,
+          "kills": 8.0,
+          "hold_frac": 0.04036476522662865,
+          "elemental_accuracy": 0.7728724876954738,
+          "shots_per_100": 8.2240153115777,
+          "deaths": 0.125
+        }
+      ],
+      "reward": [
+        {
+          "hit_accuracy": 0.2719312625317323,
+          "win_rate": 1.0,
+          "kills": 7.25,
+          "hold_frac": 0.04833333333333333,
+          "elemental_accuracy": 0.7593054317368572,
+          "shots_per_100": 8.151041666666668,
+          "deaths": 0.0
+        },
+        {
+          "hit_accuracy": 0.2759668232324002,
+          "win_rate": 0.90625,
+          "kills": 6.59375,
+          "hold_frac": 0.02492146772945885,
+          "elemental_accuracy": 0.7392207382342479,
+          "shots_per_100": 8.237841772980875,
+          "deaths": 0.09375
+        },
+        {
+          "hit_accuracy": 0.27883328261907986,
+          "win_rate": 1.0,
+          "kills": 6.75,
+          "hold_frac": 0.03305555555555555,
+          "elemental_accuracy": 0.7023743526216727,
+          "shots_per_100": 8.25,
+          "deaths": 0.0
+        }
+      ],
+      "both": [
+        {
+          "hit_accuracy": 0.28363828956544807,
+          "win_rate": 0.9375,
+          "kills": 6.75,
+          "hold_frac": 0.056011803493818804,
+          "elemental_accuracy": 0.7098333093335756,
+          "shots_per_100": 8.060117522777754,
+          "deaths": 0.0625
+        },
+        {
+          "hit_accuracy": 0.2973653840700018,
+          "win_rate": 0.90625,
+          "kills": 7.5,
+          "hold_frac": 0.04933117427878563,
+          "elemental_accuracy": 0.7617286311189455,
+          "shots_per_100": 8.21461562397073,
+          "deaths": 0.09375
+        },
+        {
+          "hit_accuracy": 0.28155677572321436,
+          "win_rate": 0.90625,
+          "kills": 6.78125,
+          "hold_frac": 0.09535954932386453,
+          "elemental_accuracy": 0.7309559273578371,
+          "shots_per_100": 8.027343462623097,
+          "deaths": 0.09375
+        }
+      ]
+    },
+    "s2transfer": {
+      "v2.2": [
+        {
+          "hit_accuracy": 0.48986067737288275,
+          "win_rate": 0.84375,
+          "kills": 17.0625,
+          "hold_frac": 0.06938976173809634,
+          "elemental_accuracy": 0.9206751470029029,
+          "shots_per_100": 8.261226184148315,
+          "deaths": 0.15625
+        },
+        {
+          "hit_accuracy": 0.5278498775536725,
+          "win_rate": 0.875,
+          "kills": 19.0,
+          "hold_frac": 0.04689746684189798,
+          "elemental_accuracy": 0.9281223999525492,
+          "shots_per_100": 8.265817194078515,
+          "deaths": 0.125
+        },
+        {
+          "hit_accuracy": 0.5709487764359166,
+          "win_rate": 0.84375,
+          "kills": 21.375,
+          "hold_frac": 0.02481731854405577,
+          "elemental_accuracy": 0.9372897213628166,
+          "shots_per_100": 8.266103694430369,
+          "deaths": 0.15625
+        }
+      ],
+      "obs": [
+        {
+          "hit_accuracy": 0.5294497575682845,
+          "win_rate": 0.84375,
+          "kills": 18.53125,
+          "hold_frac": 0.022780628779613024,
+          "elemental_accuracy": 0.9188420319212709,
+          "shots_per_100": 8.280077347202843,
+          "deaths": 0.15625
+        },
+        {
+          "hit_accuracy": 0.5432015372596763,
+          "win_rate": 0.6875,
+          "kills": 18.90625,
+          "hold_frac": 0.09371929696699474,
+          "elemental_accuracy": 0.9362444244123773,
+          "shots_per_100": 8.284082758952762,
+          "deaths": 0.3125
+        },
+        {
+          "hit_accuracy": 0.49829661929427704,
+          "win_rate": 0.46875,
+          "kills": 15.25,
+          "hold_frac": 0.054576591373001,
+          "elemental_accuracy": 0.9224947100342751,
+          "shots_per_100": 8.212668510428593,
+          "deaths": 0.53125
+        }
+      ],
+      "reward": [
+        {
+          "hit_accuracy": 0.48166103653861536,
+          "win_rate": 0.78125,
+          "kills": 15.8125,
+          "hold_frac": 0.06560340868918285,
+          "elemental_accuracy": 0.908747959871575,
+          "shots_per_100": 8.138418409000359,
+          "deaths": 0.21875
+        },
+        {
+          "hit_accuracy": 0.5124036447230034,
+          "win_rate": 0.8125,
+          "kills": 18.5625,
+          "hold_frac": 0.13239982946524387,
+          "elemental_accuracy": 0.9376886285754493,
+          "shots_per_100": 8.23037239073787,
+          "deaths": 0.1875
+        },
+        {
+          "hit_accuracy": 0.5526450775639673,
+          "win_rate": 0.5,
+          "kills": 18.59375,
+          "hold_frac": 0.07836268940007338,
+          "elemental_accuracy": 0.9388907643322291,
+          "shots_per_100": 8.21739284031695,
+          "deaths": 0.5
+        }
+      ],
+      "both": [
+        {
+          "hit_accuracy": 0.5238526340558409,
+          "win_rate": 0.8125,
+          "kills": 18.21875,
+          "hold_frac": 0.0446691182938352,
+          "elemental_accuracy": 0.9175655594720584,
+          "shots_per_100": 8.263782633020638,
+          "deaths": 0.1875
+        },
+        {
+          "hit_accuracy": 0.4997387424303169,
+          "win_rate": 0.65625,
+          "kills": 16.21875,
+          "hold_frac": 0.026230996968492584,
+          "elemental_accuracy": 0.8903227279292372,
+          "shots_per_100": 8.297729482267137,
+          "deaths": 0.34375
+        },
+        {
+          "hit_accuracy": 0.4686741489214583,
+          "win_rate": 0.78125,
+          "kills": 14.46875,
+          "hold_frac": 0.06416007231495827,
+          "elemental_accuracy": 0.8738032122847097,
+          "shots_per_100": 8.188235058488495,
+          "deaths": 0.21875
+        }
+      ]
+    }
+  }
+}
