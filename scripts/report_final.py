@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from benchmarks.eval.evaluate import compute_rliable_stats  # noqa: E402
 
 METRICS = ("return_mean", "win_rate", "kills_mean", "elemental_accuracy", "core_hp_ratio",
-           "episode_length", "hold_frac", "move_frac", "shots_per_100", "deaths")
+           "episode_length", "hold_frac", "move_frac", "shots_per_100", "deaths", "hit_accuracy")
 OKABE_ITO = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#000000", "#F0E442"]
 
 
@@ -98,9 +98,9 @@ def fmt(stats: dict, scale: float = 1.0, digits: int = 1, ci: bool = False) -> s
 
 
 def markdown(learners: dict, baselines: dict) -> str:
-    lines = ["| Policy | n | Return mean [95% CI] | Median | IQM | Win (%) | Kills | Elem. (%) | Core HP (%) "
+    lines = ["| Policy | n | Return mean [95% CI] | Median | IQM | Win (%) | Kills | Elem. (%) | Hit (%) | Core HP (%) "
              "| Length | Hold | Move | Deaths |",
-             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
+             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
     for name, row in list(learners.items()) + [(f"*{k}*", v) for k, v in baselines.items()]:
         r = row["return_mean"]
         n = f"{r['n']} seeds" if not name.startswith("*") else f"{r['n']} ep."
@@ -108,7 +108,7 @@ def markdown(learners: dict, baselines: dict) -> str:
         lines.append(
             f"| {name} | {n} | {fmt(r, digits=2, ci=True)} | {r['median']:.2f} | {iqm} "
             f"| {fmt(row.get('win_rate'), 100)} | {fmt(row.get('kills_mean'))} | {fmt(row.get('elemental_accuracy'), 100)} "
-            f"| {fmt(row.get('core_hp_ratio'), 100)} | {fmt(row.get('episode_length'), digits=0)} "
+            f"| {fmt(row.get('hit_accuracy'), 100)} | {fmt(row.get('core_hp_ratio'), 100)} | {fmt(row.get('episode_length'), digits=0)} "
             f"| {fmt(row.get('hold_frac'), digits=2)} | {fmt(row.get('move_frac'), digits=2)} | {fmt(row.get('deaths'))} |")
     return "\n".join(lines)
 
