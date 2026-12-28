@@ -1,0 +1,146 @@
+\documentclass[tikz,border=20pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Avenir Next}[
+  UprightFont = * Regular,
+  BoldFont = * Demi Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Demi Bold Italic
+]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}
+
+% Flat-2D editorial palette
+\definecolor{bluePri}{HTML}{2563EB}
+\definecolor{blueSoft}{HTML}{EFF6FF}
+\definecolor{blueDark}{HTML}{1D4ED8}
+
+\definecolor{tealPri}{HTML}{0D9488}
+\definecolor{tealSoft}{HTML}{F0FDFA}
+\definecolor{tealDark}{HTML}{0F766E}
+
+\definecolor{amberPri}{HTML}{D97706}
+\definecolor{amberSoft}{HTML}{FFFBEB}
+\definecolor{amberDark}{HTML}{B45309}
+
+\definecolor{violetPri}{HTML}{7C3AED}
+\definecolor{violetSoft}{HTML}{F5F3FF}
+\definecolor{violetDark}{HTML}{6D28D9}
+
+\definecolor{slatePri}{HTML}{475569}
+\definecolor{slateSoft}{HTML}{F8FAFC}
+\definecolor{slateDark}{HTML}{1E293B}
+\definecolor{slateLine}{HTML}{CBD5E1}
+
+\tikzset{
+  fcard/.style={
+    draw=#1Dark!80, fill=#1Soft, rounded corners=10pt, line width=1.25pt,
+    align=left, font=\small, text=slateDark, inner xsep=9pt, inner ysep=9pt
+  },
+  apill/.style={
+    fill=white, draw=slateLine, line width=0.9pt, rounded corners=4pt,
+    font=\scriptsize\bfseries, text=slateDark, inner xsep=6pt, inner ysep=2.2pt, solid
+  },
+  flow/.style={-{Stealth[length=6pt, width=4.5pt]}, line width=1.5pt, draw=slatePri, rounded corners=6pt},
+  badge/.style={
+    circle, draw=#1Dark, fill=white, line width=0.95pt, minimum size=12.5pt,
+    inner sep=0pt, outer sep=0pt, baseline=1.5pt
+  },
+  % ---------- flat vector icons ----------
+  pics/target/.style={code={
+    \tikzset{rounded corners=0pt}%\n    \useasboundingbox (-0.18,-0.18) rectangle (0.18,0.18);
+    \draw[blueDark, line width=1.15pt] (0,0) circle (0.115);
+    \draw[bluePri, line width=1.1pt] (-0.165,0) -- (-0.055,0) (0.055,0) -- (0.165,0);
+    \draw[bluePri, line width=1.1pt] (0,-0.165) -- (0,-0.055) (0,0.055) -- (0,0.165);
+    \fill[blueDark] (0,0) circle (0.036);
+  }},
+  pics/elements/.style={code={
+    \tikzset{rounded corners=0pt}%\n    \useasboundingbox (-0.18,-0.18) rectangle (0.18,0.18);
+    \fill[tealPri] (-0.075,0.05) circle (0.062);
+    \fill[amberPri] (0.075,0.05) circle (0.062);
+    \fill[bluePri] (0,-0.08) circle (0.062);
+  }},
+  pics/shieldic/.style={code={
+    \tikzset{rounded corners=0pt}%\n    \useasboundingbox (-0.18,-0.18) rectangle (0.18,0.18);
+    \draw[amberDark, fill=amberSoft, line width=1.1pt] (-0.115,0.115) -- (0.115,0.115) -- (0.115,-0.015)
+      .. controls (0.115,-0.10) and (0.045,-0.135) .. (0,-0.145)
+      .. controls (-0.045,-0.135) and (-0.115,-0.10) .. (-0.115,-0.015) -- cycle;
+    \draw[amberDark, line width=1.05pt, rounded corners=0.6pt] (-0.042,0.04) -- (-0.01,0.004) -- (0.05,0.07);
+  }},
+  pics/roles/.style={code={
+    \tikzset{rounded corners=0pt}%\n    \useasboundingbox (-0.18,-0.18) rectangle (0.18,0.18);
+    \fill[violetDark] (-0.10,0.055) circle (0.038);
+    \fill[violetPri] (-0.10,-0.07) circle (0.055);
+    \fill[blueDark] (0.015,0.055) circle (0.038);
+    \fill[bluePri] (0.015,-0.07) circle (0.055);
+    \fill[amberDark] (0.13,0.055) circle (0.038);
+    \fill[amberPri] (0.13,-0.07) circle (0.055);
+  }},
+  pics/docico/.style={code={
+    \tikzset{rounded corners=0pt}%\n    \useasboundingbox (-0.18,-0.18) rectangle (0.18,0.18);
+    \draw[slatePri, fill=white, rounded corners=1.6pt, line width=1.15pt] (-0.105,-0.14) rectangle (0.105,0.14);
+    \draw[slatePri, line width=1.1pt] (-0.06,0.07) -- (0.06,0.07);
+    \draw[slatePri, line width=1.1pt] (-0.06,0.015) -- (0.04,0.015);
+    \draw[slatePri, line width=1.1pt] (-0.06,-0.04) -- (0.055,-0.04);
+    \draw[slatePri, line width=1.1pt] (-0.06,-0.095) -- (0.015,-0.095);
+  }},
+}
+
+\newcommand{\badge}[2]{\tikz\node[badge=#1]{\tikz\pic[scale=0.74]{#2};};}
+
+\begin{document}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{tikzpicture}
+
+  % ================= row 1: single-agent stages =================
+  \node[fcard=blue, text width=6.7cm] (s1) at (-4.6, 2.3) {%
+    \badge{blue}{target}~\textbf{\small Stage 1}\par
+    {\footnotesize\color{slateDark}Aiming and moving}\par\vspace{4pt}
+    {\footnotesize\color{slatePri}%
+      One Striker against Fire enemies\par
+      no return fire, no Core\par}\vspace{4pt}
+    {\footnotesize\color{blueDark}\bfseries PPO (Stable-Baselines3)\par}};
+
+  \node[fcard=teal, text width=6.7cm] (s2) at (4.6, 2.3) {%
+    \badge{teal}{elements}~\textbf{\small Stage 2}\par
+    {\footnotesize\color{slateDark}Element choice and transfer}\par\vspace{4pt}
+    {\footnotesize\color{slatePri}%
+      Three elements, enemies that fire\par
+      neutral allies to protect\par}\vspace{4pt}
+    {\footnotesize\color{tealDark}\bfseries PPO from scratch or transfer\par}};
+
+  \draw[flow] (s1.east) -- node[apill, midway] {transfer} (s2.west);
+
+  % ================= row 2: cooperative stages =================
+  \node[fcard=amber, text width=6.7cm] (s3) at (-4.6, -1.3) {%
+    \badge{amber}{shieldic}~\textbf{\small Stage 3}\par
+    {\footnotesize\color{slateDark}Two Strikers defend the Core}\par\vspace{4pt}
+    {\footnotesize\color{slatePri}%
+      Core, bosses, partial vision\par
+      waves grow with every kill\par}\vspace{4pt}
+    {\footnotesize\color{amberDark}\bfseries MAPPO, HAPPO, HATRPO, HAA2C, MAT\par}};
+
+  \node[fcard=violet, text width=6.7cm] (s4) at (4.6, -1.3) {%
+    \badge{violet}{roles}~\textbf{\small Stage 4}\par
+    {\footnotesize\color{slateDark}Heterogeneous squad}\par\vspace{4pt}
+    {\footnotesize\color{slatePri}%
+      Vanguard, Striker, Support\par
+      class abilities, partial vision\par}\vspace{4pt}
+    {\footnotesize\color{violetDark}\bfseries MAPPO, HAPPO, HATRPO, HAA2C, MAT\par}};
+
+  \draw[flow] (s3.east) -- (s4.west);
+
+  % ================= scripted expert =================
+  \node[fcard=slate, draw=slateLine, fill=slateSoft, text width=15.6cm, anchor=north] (exp) at (0, -4.15) {%
+    \badge{slate}{docico}~\textbf{\small Scripted expert \texttt{heuristic\_calibrated}}\par\vspace{4pt}
+    {\footnotesize\color{slatePri}%
+      Dodges bullets, guards the Core, leads its shots, picks the counter element\par
+      Copied into the actors by behavior cloning, then fine-tuned with RL\par}};
+
+  \draw[flow] ($(exp.north)+(-4.6,0)$) -- (s3.south);
+  \draw[flow] ($(exp.north)+(4.6,0)$) -- (s4.south);
+  \node[apill] at ($(exp.north)!0.5!(s3.south -| exp.north)$) {behavior cloning};
+
+\end{tikzpicture}
+\end{document}
